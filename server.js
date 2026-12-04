@@ -29,7 +29,7 @@ function auth(req, res, next) {
     next();
   } catch { res.status(401).json({ error: "Нужно войти в аккаунт." }); }
 }
-app.get("/", (_req, res) => res.send("Telemax API is running"));
+app.use(express.static("public"));app.get("/", (_req, res) => res.send("Telemax API is running"));
 app.get("/api/health", async (_req, res) => {
   try { await pool.query("SELECT 1"); res.json({ ok: true, service: "Telemax API", database: "connected" }); }
   catch { res.status(503).json({ ok: false, database: "unavailable" }); }
