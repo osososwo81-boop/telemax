@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>TELEMAX — Messenger</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="logo">T</div>
+    <div>
+      <h1>TELEMAX</h1>
+      <p>Твой мир общения</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="auth">
+      <h2>Добро пожаловать!</h2>
+      <p>Общайся с людьми по всему миру.</p>
+
+      <form id="auth-form">
+        <input id="username" placeholder="Имя пользователя"
+          minlength="3" maxlength="20" required>
+
+        <input id="password" type="password"
+          placeholder="Пароль (от 8 символов)"
+          minlength="8" required>
+
+        <button type="submit" id="login-btn">Войти</button>
+        <button type="button" id="register-btn">
+          Создать аккаунт
+        </button>
+      </form>
+      <p id="auth-status"></p>
+    </section>
+
+    <section id="messenger" hidden>
+      <div class="profile">
+        <span id="my-name"></span>
+        <button id="logout-btn">Выйти</button>
+      </div>
+
+      <h2>Мои сообщения</h2>
+
+      <form id="open-chat-form">
+        <input id="recipient"
+          placeholder="Имя собеседника" required>
+        <button type="submit">Открыть чат</button>
+      </form>
+
+      <h3 id="chat-title">Выбери собеседника</h3>
+
+      <div id="messages"></div>
+
+      <form id="message-form">
+        <input id="message-input"
+          placeholder="Напиши сообщение..."
+          maxlength="4000" required>
+        <button type="submit">Отправить</button>
+      </form>
+
+      <p id="chat-status"></p>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
